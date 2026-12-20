@@ -32,7 +32,11 @@ content:
         type: rich-text
         options:
           format: html
-          html: keep
+      - name: alineacion
+        label: Alineación del texto
+        type: select
+        options:
+          values: [Izquierda, Centrado, Justificado]
 
   - name: ajustes
     label: Ajustes

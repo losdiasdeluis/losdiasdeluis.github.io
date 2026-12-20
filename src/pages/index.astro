@@ -24,6 +24,15 @@ const formatoFecha = new Intl.DateTimeFormat('es-PE', {
   timeZone: 'UTC',
 });
 
+const alineaciones: Record<string, string> = {
+  centrado: 'center',
+  justificado: 'justify',
+};
+const alinear = (valor?: string | null) => {
+  const a = alineaciones[(valor ?? '').toLowerCase()];
+  return a ? `text-align: ${a}` : undefined;
+};
+
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const rutaImagen = (src: string) =>
   /^https?:\/\//.test(src) ? src : base + (src.startsWith('/') ? src : '/' + src);
@@ -66,7 +75,7 @@ const rutaImagen = (src: string) =>
             )}
             <div class="meta">{formatoFecha.format(escrito.data.fecha)}</div>
             {escrito.data.titulo && <h2>{escrito.data.titulo}</h2>}
-            <div class="texto">
+            <div class="texto" style={alinear(escrito.data.alineacion)}>
               <Contenido />
             </div>
           </article>

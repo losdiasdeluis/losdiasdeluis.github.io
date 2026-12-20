@@ -10,6 +10,7 @@ const escritos = defineCollection({
     titulo: z.string().nullish(),
     fecha: z.coerce.date(),
     imagen: z.string().nullish(),
+    alineacion: z.string().nullish(),
   }),
 });
 
