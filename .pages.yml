@@ -12,17 +12,13 @@ content:
     view:
       fields: [titulo, fecha]
       primary: titulo
-      sort: [fecha]
-      default:
-        sort: fecha
-        order: desc
     fields:
       - name: titulo
         label: Título (opcional)
         type: string
       - name: fecha
-        label: Fecha
-        type: date
+        label: "Fecha (escríbela como quieras, ej: 20/02/2022 o 20 de febrero de 2022)"
+        type: string
         required: true
       - name: imagen
         label: Imagen (opcional)

@@ -6,8 +6,11 @@ import '../styles/global.css';
 // Código de GoatCounter (contador de visitas). Vacío = desactivado.
 const GOATCOUNTER = '';
 
+// Del más reciente al más antiguo, según la fecha que escribiste.
+// Los que no tienen fecha (o no se entiende) van al final.
+const valorFecha = (f: Date | null) => (f ? f.valueOf() : -Infinity);
 const escritos = (await getCollection('escritos')).sort(
-  (a, b) => b.data.fecha.valueOf() - a.data.fecha.valueOf()
+  (a, b) => valorFecha(b.data.fecha) - valorFecha(a.data.fecha)
 );
 
 const lista = await Promise.all(
@@ -73,7 +76,13 @@ const rutaImagen = (src: string) =>
                 />
               </figure>
             )}
-            <div class="meta">{formatoFecha.format(escrito.data.fecha)}</div>
+            {(escrito.data.fecha || escrito.data.fechaTexto) && (
+              <div class="meta">
+                {escrito.data.fecha
+                  ? formatoFecha.format(escrito.data.fecha)
+                  : escrito.data.fechaTexto}
+              </div>
+            )}
             {escrito.data.titulo && <h2>{escrito.data.titulo}</h2>}
             <div class="texto" style={alinear(escrito.data.alineacion)}>
               <Contenido />
