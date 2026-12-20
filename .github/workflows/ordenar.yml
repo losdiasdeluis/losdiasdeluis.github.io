@@ -1,0 +1,36 @@
+name: Ordenar escritos
+
+# Cada vez que se guarda un escrito, rellena el nombre del panel
+# ("[st] primeras palabras…" si no tiene título) y pone la fecha en dd/mm/aaaa.
+on:
+  push:
+    branches: [main]
+    paths: ['src/content/escritos/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ordenar
+  cancel-in-progress: false
+
+jobs:
+  ordenar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: node scripts/ordenar.mjs
+      - name: Guardar cambios
+        run: |
+          if git diff --quiet; then echo "Nada que ordenar."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add src/content/escritos
+          git commit -m "Ordena escritos (nombre del panel y fecha)"
+          for intento in 1 2 3; do
+            if git pull --rebase origin main && git push origin main; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep 5
+          done
+          echo "No se pudo guardar; se reintentará en el próximo cambio."

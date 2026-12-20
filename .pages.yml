@@ -10,14 +10,18 @@ content:
     path: src/content/escritos
     filename: "{year}-{month}-{day}-{hour}{minute}{second}.md"
     view:
-      fields: [titulo, fecha]
-      primary: titulo
+      fields: [nombre, fecha]
+      primary: nombre
     fields:
+      - name: nombre
+        label: Escrito
+        type: string
+        hidden: true
       - name: titulo
         label: Título (opcional)
         type: string
       - name: fecha
-        label: "Fecha (escríbela como quieras, ej: 20/02/2022 o 20 de febrero de 2022)"
+        label: "Fecha (dd/mm/aaaa)"
         type: string
         required: true
       - name: imagen
