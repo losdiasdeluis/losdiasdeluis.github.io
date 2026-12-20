@@ -1,0 +1,48 @@
+# Configuración del panel Pages CMS (https://app.pagescms.org)
+media:
+  input: public/media
+  output: /media
+
+content:
+  - name: escritos
+    label: Escritos
+    type: collection
+    path: src/content/escritos
+    filename: "{year}-{month}-{day}-{hour}{minute}{second}.md"
+    view:
+      fields: [titulo, fecha]
+      primary: titulo
+      sort: [fecha]
+      default:
+        sort: fecha
+        order: desc
+    fields:
+      - name: titulo
+        label: Título (opcional)
+        type: string
+      - name: fecha
+        label: Fecha
+        type: date
+        required: true
+      - name: imagen
+        label: Imagen (opcional)
+        type: image
+      - name: body
+        label: Texto
+        type: rich-text
+        options:
+          format: html
+          html: keep
+
+  - name: ajustes
+    label: Ajustes
+    type: file
+    path: src/data/ajustes.json
+    fields:
+      - name: titulo
+        label: Nombre de la página
+        type: string
+        required: true
+      - name: pie
+        label: Texto del pie de página
+        type: string

@@ -1,0 +1,98 @@
+:root {
+  --texto: #1a1a1a;
+  --suave: #8a8a8a;
+  --linea: #e6e6e6;
+  --fondo: #ffffff;
+  --ancho: 620px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hoja {
+  max-width: var(--ancho);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Encabezado */
+header {
+  padding: 96px 0 72px;
+  text-align: center;
+}
+header h1 {
+  font-size: 46px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+/* Cada escrito */
+article {
+  padding: 56px 0;
+  border-top: 1px solid var(--linea);
+}
+article figure {
+  margin-bottom: 32px;
+}
+article figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.meta {
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--suave);
+  margin-bottom: 10px;
+}
+article > h2 {
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin-bottom: 20px;
+}
+
+/* Texto escrito con el editor (negrita, cursiva, listas, etc.) */
+.texto > * + * { margin-top: 1em; }
+.texto h2, .texto h3, .texto h4 { line-height: 1.25; font-weight: 700; }
+.texto h2 { font-size: 26px; margin-top: 1.4em; }
+.texto h3 { font-size: 22px; margin-top: 1.3em; }
+.texto ul, .texto ol { padding-left: 1.4em; }
+.texto li + li { margin-top: 0.3em; }
+.texto a { color: inherit; text-underline-offset: 3px; }
+.texto blockquote {
+  border-left: 2px solid var(--linea);
+  padding-left: 1em;
+  color: #555;
+}
+.texto img { max-width: 100%; height: auto; display: block; }
+.texto hr { border: 0; border-top: 1px solid var(--linea); }
+
+/* Pie */
+footer {
+  padding: 56px 0 80px;
+  border-top: 1px solid var(--linea);
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--suave);
+}
+
+@media (max-width: 600px) {
+  header { padding: 64px 0 48px; }
+  header h1 { font-size: 36px; }
+  article { padding: 44px 0; }
+  article > h2 { font-size: 28px; }
+}
